@@ -1,0 +1,852 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="./bootstrap-5.3.9-dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container-fluid p-4 p-lg-5">
+        <div class="mb-4">
+            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-2">
+                PRODUCT MANAGEMENT
+            </span>
+
+            <h2 class="fw-bold text-dark mb-1">Add New Product</h2>
+            <p class="text-secondary mb-0">
+                Create and manage your product information.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-xl-6">
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4 p-lg-5">
+                        <h5 class="fw-bold mb-1">Product Details</h5>
+                        <p class="text-secondary small mb-4">
+                            Enter the details below to add a product.
+                        </p>
+                        <form>
+                            <div class="mb-4">
+                                <label for="name" class="form-label fw-semibold">
+                                    Product Name
+                                </label>
+
+                                <input type="text" id="name" class="form-control form-control-lg"
+                                    placeholder="Enter product name">
+                            </div>
+                            <div class="mb-4">
+                                <label for="category" class="form-label fw-semibold">
+                                    Product Category
+                                </label>
+                                <select id="category" class="form-select form-select-lg">
+                                    <option value="">Select Category</option>
+                                    <option value="T-Shirt">T-Shirt</option>
+                                    <option value="Formal Shirt">Formal Shirt</option>
+                                    <option value="Jeans">Jeans</option>
+                                    <option value="Jacket">Jacket</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="Image_path" class="form-label fw-semibold">
+                                    Product Image Path
+                                </label>
+                                <input type="text" id="Image_path" class="form-control form-control-lg"
+                                    placeholder="Enter image path">
+                            </div>
+                            <h6 class="fw-bold mb-3">Pricing Information</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-12 col-md-6">
+                                    <label for="mrp" class="form-label fw-semibold">
+                                        MRP (₹)
+                                    </label>
+                                    <input type="number" id="mrp" class="form-control form-control-lg"
+                                        placeholder="Enter MRP">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="price" class="form-label fw-semibold">
+                                        Selling Price (₹)
+                                    </label>
+                                    <input type="number" id="price" class="form-control form-control-lg"
+                                        placeholder="Enter selling price">
+                                </div>
+                            </div>
+                            <hr class="text-secondary opacity-25">
+                            <div class="d-flex flex-wrap gap-2 mt-4">
+                                <button type="button" onclick="save()" class="btn btn-primary btn-lg px-5">
+                                    Save Product
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary btn-lg px-4">
+                                    Clear
+                                </button>
+                                <button type="button" onclick="clearAllProducts()" class="btn btn-danger btn-lg px-4">
+                                    Clear All Products
+                                </button>
+                                <button type="button" onclick="updateProduct()" class="btn btn-success">
+                                    Update Product
+                                </button>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 p-lg-5">
+                        <h5 class="fw-bold mb-2">Products</h5>
+                        <div class="row mt-2">
+                            <div class="col-lg-12">
+                                <table class="table table-bordered table-hover table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th class="form-label fw-semibold">NO</th>
+                                            <th class="form-label fw-semibold">Name</th>
+                                            <th class="form-label fw-semibold">Category</th>
+                                            <th class="form-label fw-semibold">Image</th>
+                                            <th class="form-label fw-semibold">MRP</th>
+                                            <th class="form-label fw-semibold">Price</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodyProducts">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let editId = null;
+        function save() {
+
+            let name = document.getElementById("name").value.trim();
+            let category = document.getElementById("category").value;
+            let imagepath = document.getElementById("Image_path").value.trim();
+            let mrp = document.getElementById("mrp").value.trim();
+            let price = document.getElementById("price").value.trim();
+
+            if (name == "") {
+                alert("Please enter name");
+                return;
+            }
+
+            if (category == "") {
+                alert("Please select category");
+                return;
+            }
+
+            if (imagepath == "") {
+                alert("Please enter image path");
+                return;
+            }
+
+            if (mrp == "") {
+                alert("Please enter MRP");
+                return;
+            }
+
+            if (price == "") {
+                alert("Please enter Price");
+                return;
+            }
+
+            let product = {
+                name: name,
+                category: category,
+                imagepath: imagepath,
+                mrp: mrp,
+                price: price
+            };
+            fetch("https://6b34acf849844334f9c2b81f.mockapi.io/api/Product", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(product)
+            }).then((response) => response.json().then((data) => {
+                list();
+            }));
+
+        }
+
+
+        function list() {
+            fetch("https://6b34acf849844334f9c2b81f.mockapi.io/api/Product").then((response) => response.json().then((data) => {
+                let products = data;
+                let tbody = document.getElementById("tbodyProducts");
+                tbody.innerHTML = "";
+                let count = 1;
+                products.forEach(product => {
+                    let tr = document.createElement("tr");
+                    tr.innerHTML = `<td>${count}</td>
+                           <td>${product.name}</td>
+                           <td>${product.category}</td>
+                           <td><img src="${product.imagepath}" width="100" /></td>
+                           <td>${product.mrp}</td>
+                           <td>${product.price}</td>
+                           <td><button class="btn btn-warning" onclick="editProduct('${product.id}')">Edit</button></td>`
+                        ;
+                    tbody.appendChild(tr);
+                    count++;
+                });
+            }));
+        }
+
+        async function clearAllProducts() {
+
+            if (!confirm("Delete all products?")) return;
+
+            let response = await fetch("https://6b34acf849844334f9c2b81f.mockapi.io/api/Product");
+            let products = await response.json();
+
+            for (let product of products) {
+
+                await fetch("https://6b34acf849844334f9c2b81f.mockapi.io/api/Product/" + product.id, {
+                    method: "DELETE"
+                });
+
+            }
+            alert("All products deleted!");
+            list();
+        }
+        async function editProduct(id) {
+
+            let response = await fetch("https://6b34acf849844334f9c2b81f.mockapi.io/api/Product/" + id);
+
+            let product = await response.json();
+
+            document.getElementById("name").value = product.name;
+
+            document.getElementById("category").value = product.category;
+
+            document.getElementById("Image_path").value = product.imagepath;
+
+            document.getElementById("mrp").value = product.mrp;
+
+            document.getElementById("price").value = product.price;
+
+            editId = id;
+        }
+        async function updateProduct() {
+
+            let data = {
+                name: document.getElementById("name").value,
+                category: document.getElementById("category").value,
+                imagepath: document.getElementById("Image_path").value,
+                mrp: Number(document.getElementById("mrp").value),
+                price: Number(document.getElementById("price").value)
+            };
+
+            let response = await fetch("https://6b34acf849844334f9c2b81f.mockapi.io/api/Product/" + editId, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) {
+                alert("Update failed!");
+                return;
+            }
+
+            alert("Product updated successfully!");
+
+            editId = null;
+
+            list();
+        }
+
+        list();
+
+    </script>
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Management</title>
+    <link rel="stylesheet" href="./bootstrap-5.3.9-dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+    <div class="container-fluid p-4 p-lg-5">
+
+        <div class="mb-4">
+            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-2">
+                PRODUCT MANAGEMENT
+            </span>
+
+            <h2 class="fw-bold text-dark mb-1">Add New Product</h2>
+
+            <p class="text-secondary mb-0">
+                Create and manage your product information.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-xl-6">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body p-4 p-lg-5">
+
+                        <h5 class="fw-bold mb-1">Product Details</h5>
+
+                        <p class="text-secondary small mb-4">
+                            Enter the details below to add a product.
+                        </p>
+
+                        <form id="productForm">
+
+                            <div class="mb-4">
+                                <label for="name" class="form-label fw-semibold">
+                                    Product Name
+                                </label>
+
+                                <input type="text" id="name" class="form-control form-control-lg"
+                                    placeholder="Enter product name">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="category" class="form-label fw-semibold">
+                                    Product Category
+                                </label>
+
+                                <select id="category" class="form-select form-select-lg">
+                                    <option value="">Select Category</option>
+                                    <option value="T-Shirt">T-Shirt</option>
+                                    <option value="Formal Shirt">Formal Shirt</option>
+                                    <option value="Jeans">Jeans</option>
+                                    <option value="Jacket">Jacket</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="Image_path" class="form-label fw-semibold">
+                                    Product Image Path
+                                </label>
+
+                                <input type="text" id="Image_path" class="form-control form-control-lg"
+                                    placeholder="Enter image path">
+                            </div>
+
+                            <h6 class="fw-bold mb-3">Pricing Information</h6>
+
+                            <div class="row g-3 mb-4">
+
+                                <div class="col-12 col-md-6">
+                                    <label for="mrp" class="form-label fw-semibold">
+                                        MRP (₹)
+                                    </label>
+
+                                    <input type="number" id="mrp" class="form-control form-control-lg"
+                                        placeholder="Enter MRP">
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="price" class="form-label fw-semibold">
+                                        Selling Price (₹)
+                                    </label>
+
+                                    <input type="number" id="price" class="form-control form-control-lg"
+                                        placeholder="Enter selling price">
+                                </div>
+
+                            </div>
+
+                            <hr class="text-secondary opacity-25">
+
+                            <div class="d-flex flex-wrap gap-2 mt-4">
+
+                                <button type="button" id="saveBtn" onclick="save()" class="btn btn-primary btn-lg px-4">
+                                    Save Product
+                                </button>
+
+                                <button type="button" id="updateBtn" onclick="updateProduct()"
+                                    class="btn btn-success btn-lg px-4" hidden>
+                                    Update Product
+                                </button>
+
+                                <button type="reset" onclick="cancelEdit()"
+                                    class="btn btn-outline-secondary btn-lg px-4">
+                                    Clear
+                                </button>
+
+                                <button type="button" onclick="clearAllProducts()" class="btn btn-danger btn-lg px-4">
+                                    Clear All Products
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-xl-6">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body p-4 p-lg-5">
+
+                        <h5 class="fw-bold mb-2">Products</h5>
+
+                        <p class="text-secondary small">
+                            Select products to perform operations.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+
+                            <button type="button" onclick="editSelectedProduct()" class="btn btn-warning">
+                                Edit Selected
+                            </button>
+
+                            <button type="button" onclick="deleteSelectedProducts()" class="btn btn-danger">
+                                Delete Selected
+                            </button>
+
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="table table-bordered table-hover table-striped align-middle">
+
+                                <thead class="table-light">
+
+                                    <tr>
+
+                                        <th>
+                                            <input type="checkbox" id="selectAll" onclick="selectAllProducts()">
+                                        </th>
+
+                                        <th>NO</th>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Image</th>
+                                        <th>MRP</th>
+                                        <th>Price</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="tbodyProducts"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const API_URL = "https://6b34acf849844334f9c2b81f.mockapi.io/api/Product";
+
+        let editId = null;
+
+
+        async function save() {
+
+            let name = document.getElementById("name").value.trim();
+            let category = document.getElementById("category").value;
+            let imagepath = document.getElementById("Image_path").value.trim();
+            let mrp = document.getElementById("mrp").value.trim();
+            let price = document.getElementById("price").value.trim();
+
+            if (name == "" || category == "" || imagepath == "" || mrp == "" || price == "") {
+                alert("Please fill all product details!");
+                return;
+            }
+
+            let product = {
+                name: name,
+                category: category,
+                imagepath: imagepath,
+                mrp: Number(mrp),
+                price: Number(price)
+            };
+
+            try {
+
+                let response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(product)
+                });
+
+                if (!response.ok) {
+                    alert("Product could not be saved!");
+                    return;
+                }
+
+                alert("Product added successfully!");
+
+                document.getElementById("productForm").reset();
+
+                list();
+
+            } catch (error) {
+
+                console.log(error);
+                alert("Something went wrong!");
+
+            }
+
+        }
+
+
+        async function list() {
+
+            try {
+
+                let response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    alert("Unable to load products!");
+                    return;
+                }
+
+                let products = await response.json();
+
+                let tbody = document.getElementById("tbodyProducts");
+
+                tbody.innerHTML = "";
+
+                let count = 1;
+
+                products.forEach(function (product) {
+
+                    let tr = document.createElement("tr");
+
+                    tr.innerHTML = `
+                        <td>
+                            <input type="checkbox"
+                                class="productCheck"
+                                value="${product.id}">
+                        </td>
+
+                        <td>${count}</td>
+                        <td>${product.name}</td>
+                        <td>${product.category}</td>
+
+                        <td>
+                            <img src="${product.imagepath}"
+                                width="70"
+                                alt="Product Image">
+                        </td>
+
+                        <td>₹${product.mrp}</td>
+                        <td>₹${product.price}</td>
+                    `;
+
+                    tbody.appendChild(tr);
+
+                    count++;
+
+                });
+
+                document.getElementById("selectAll").checked = false;
+
+            } catch (error) {
+
+                console.log(error);
+                alert("Unable to load products!");
+
+            }
+
+        }
+
+
+        function selectAllProducts() {
+
+            let selectAll = document.getElementById("selectAll");
+
+            let checkboxes = document.querySelectorAll(".productCheck");
+
+            checkboxes.forEach(function (checkbox) {
+                checkbox.checked = selectAll.checked;
+            });
+
+        }
+
+
+        function getSelectedProducts() {
+
+            let checkboxes = document.querySelectorAll(".productCheck:checked");
+
+            let selectedIds = [];
+
+            checkboxes.forEach(function (checkbox) {
+                selectedIds.push(checkbox.value);
+            });
+
+            return selectedIds;
+
+        }
+
+
+        async function editSelectedProduct() {
+
+            let selectedIds = getSelectedProducts();
+
+            if (selectedIds.length == 0) {
+                alert("Please select a product first!");
+                return;
+            }
+
+            if (selectedIds.length > 1) {
+                alert("Please select only one product to edit!");
+                return;
+            }
+
+            await editProduct(selectedIds[0]);
+
+        }
+
+
+        async function editProduct(id) {
+
+            try {
+
+                let response = await fetch(API_URL + "/" + id);
+
+                if (!response.ok) {
+                    alert("Unable to find this product!");
+                    return;
+                }
+
+                let product = await response.json();
+
+                document.getElementById("name").value = product.name;
+                document.getElementById("category").value = product.category;
+                document.getElementById("Image_path").value = product.imagepath;
+                document.getElementById("mrp").value = product.mrp;
+                document.getElementById("price").value = product.price;
+
+                editId = id;
+
+                document.getElementById("saveBtn").hidden = true;
+                document.getElementById("updateBtn").hidden = false;
+
+                document.getElementById("productForm").scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            } catch (error) {
+
+                console.log(error);
+                alert("Unable to load product!");
+
+            }
+
+        }
+
+
+        async function updateProduct() {
+
+            if (editId == null) {
+                alert("Please select a product to edit first!");
+                return;
+            }
+
+            let name = document.getElementById("name").value.trim();
+            let category = document.getElementById("category").value;
+            let imagepath = document.getElementById("Image_path").value.trim();
+            let mrp = document.getElementById("mrp").value.trim();
+            let price = document.getElementById("price").value.trim();
+
+            if (name == "" || category == "" || imagepath == "" || mrp == "" || price == "") {
+                alert("Please fill all product details!");
+                return;
+            }
+
+            let data = {
+                name: name,
+                category: category,
+                imagepath: imagepath,
+                mrp: Number(mrp),
+                price: Number(price)
+            };
+
+            try {
+
+                let response = await fetch(API_URL + "/" + editId, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    alert("Update failed!");
+                    return;
+                }
+
+                alert("Product updated successfully!");
+
+                editId = null;
+
+                document.getElementById("productForm").reset();
+
+                document.getElementById("saveBtn").hidden = false;
+                document.getElementById("updateBtn").hidden = true;
+
+                list();
+
+            } catch (error) {
+
+                console.log(error);
+                alert("Something went wrong while updating!");
+
+            }
+
+        }
+
+
+        function cancelEdit() {
+
+            editId = null;
+
+            document.getElementById("saveBtn").hidden = false;
+            document.getElementById("updateBtn").hidden = true;
+
+        }
+
+
+        async function deleteSelectedProducts() {
+
+            let selectedIds = getSelectedProducts();
+
+            if (selectedIds.length == 0) {
+                alert("Please select at least one product!");
+                return;
+            }
+
+            let confirmDelete = confirm(
+                "Are you sure you want to delete " +
+                selectedIds.length +
+                " selected product(s)?"
+            );
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            try {
+
+                for (let id of selectedIds) {
+
+                    let response = await fetch(API_URL + "/" + id, {
+                        method: "DELETE"
+                    });
+
+                    if (!response.ok) {
+                        alert("Failed to delete product ID: " + id);
+                        return;
+                    }
+
+                }
+
+                alert("Selected products deleted successfully!");
+
+                document.getElementById("selectAll").checked = false;
+
+                list();
+
+            } catch (error) {
+
+                console.log(error);
+                alert("Unable to delete selected products!");
+
+            }
+
+        }
+
+
+        async function clearAllProducts() {
+
+            let confirmDelete = confirm(
+                "Are you sure you want to delete ALL products?"
+            );
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            try {
+
+                let response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    alert("Unable to fetch products!");
+                    return;
+                }
+
+                let products = await response.json();
+
+                for (let product of products) {
+
+                    let deleteResponse = await fetch(API_URL + "/" + product.id, {
+                        method: "DELETE"
+                    });
+
+                    if (!deleteResponse.ok) {
+                        alert("Failed to delete product: " + product.name);
+                        return;
+                    }
+
+                }
+
+                alert("All products deleted!");
+
+                list();
+
+            } catch (error) {
+
+                console.log(error);
+                alert("Unable to delete products!");
+
+            }
+
+        }
+
+
+        list();
+
+    </script>
+
+</body>
+
+</html>
